@@ -11,7 +11,7 @@ Reported upstream as [espressif/esp-idf#15311](https://github.com/espressif/esp-
 
 ## Reproduce
 
-1. Flash an ESP32-S3 from the browser with the [web flasher](https://nebkat.github.io/esp-idf-lld-con-3397/) (Chrome or Edge), or build and flash it with ESP-IDF v6.1.1:
+1. Flash an ESP32-S3 from the browser in one click with [ESP Web Toolkit](https://nebkat.github.io/esp-web-toolkit/#/oneclick?bundle=https%3A%2F%2Fraw.githubusercontent.com%2Fnebkat%2Fesp-idf-lld-con-3397%2Fbundle%2Flld-con-3397-esp32s3.zip) (Chrome or Edge), flash an image from the [latest release](https://github.com/nebkat/esp-idf-lld-con-3397/releases/latest), or build and flash it with ESP-IDF v6.1.1:
    ```
    idf.py set-target esp32s3
    idf.py flash monitor

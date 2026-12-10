@@ -1,47 +1,60 @@
-name: Build and publish the web flasher
+name: Build
 
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
     container: espressif/idf:v6.1.1
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Build
         shell: bash
         run: |
           . "$IDF_PATH/export.sh"
           idf.py set-target esp32s3
           idf.py build
-          idf.py merge-bin -f raw -o lld-con-3397-esp32s3.bin
-      - name: Assemble site
+          idf.py merge-bin -f raw -o lld-con-3397-esp32s3-merged.bin
+      - name: Assemble
         shell: bash
         run: |
-          cp -r site public
-          cp build/lld-con-3397-esp32s3.bin public/
-      - uses: actions/upload-pages-artifact@v4
+          mkdir -p bundle out
+          cp build/partition_table/partition-table.bin bundle/partition_table.bin
+          cp build/bootloader/bootloader.bin bundle/bootloader.bin
+          cp build/lld_con_3397.bin bundle/@factory.bin
+          python3 -c 'import shutil; shutil.make_archive("out/lld-con-3397-esp32s3", "zip", "bundle")'
+          cp build/lld-con-3397-esp32s3-merged.bin out/
+          cp build/lld_con_3397.bin out/lld-con-3397-esp32s3-app.bin
+      - uses: actions/upload-artifact@v7
         with:
-          path: public
+          name: lld-con-3397-esp32s3
+          path: out
 
-  deploy:
+  publish:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/download-artifact@v8
+        with:
+          name: lld-con-3397-esp32s3
+          path: out
+      - name: Publish the bundle to the bundle branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir branch && cp out/lld-con-3397-esp32s3.zip branch/ && cd branch
+          git init -q -b bundle
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "ESP Web Toolkit bundle built from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" bundle
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: gh release create "${GITHUB_REF_NAME}" out/* --repo "${GITHUB_REPOSITORY}" --title "${GITHUB_REF_NAME}" --notes "ESP32-S3 build of the reproduction. \`lld-con-3397-esp32s3-merged.bin\` is the full image to flash at 0x0; \`lld-con-3397-esp32s3-app.bin\` is the app alone, for the factory partition at 0x10000; the \`.zip\` is the ESP Web Toolkit bundle."

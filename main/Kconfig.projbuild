@@ -1,0 +1,17 @@
+menu "Reproduction"
+
+    config REPRO_REQUEST_CONN_PARAMS
+        bool "Request connection parameters as soon as a central connects"
+        default y
+        help
+            The request makes the central send an LL_CONNECTION_UPDATE_IND. A central that then
+            sends its LL_PHY_UPDATE_IND before that update's instant hits the assert.
+
+    config REPRO_PREFER_2M
+        bool "Prefer the LE 2M PHY"
+        default y
+        help
+            Lets the controller accept a central's switch to 2M. Without it the central's PHY
+            update changes nothing and no second instant is scheduled.
+
+endmenu

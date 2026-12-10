@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP32-S3 BLE assert lld_con.c 3397 reproduction</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+    code { background: #f2f2f2; padding: 0 .25em; }
+  </style>
+</head>
+<body>
+  <h1>ESP32-S3 <code>BLE assert lld_con.c 3397</code> reproduction</h1>
+  <p>Flashes a minimal NimBLE peripheral that advertises as <code>lld-con-3397</code>. Connecting to it from an iPad crashes the Bluetooth controller. Needs Chrome or Edge on a desktop, and an ESP32-S3 on USB.</p>
+  <esp-web-install-button manifest="manifest.json"></esp-web-install-button>
+  <p>Then open a serial monitor at 115200 baud, and connect from the iPad with a BLE app such as LightBlue or nRF Connect.</p>
+  <p><a href="https://github.com/nebkat/esp-idf-lld-con-3397">Source and details</a> · <a href="https://github.com/espressif/esp-idf/issues/15311">espressif/esp-idf#15311</a></p>
+</body>
+</html>

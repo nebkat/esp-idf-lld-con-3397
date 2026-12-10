@@ -1,0 +1,11 @@
+{
+  "name": "lld_con.c 3397 reproduction",
+  "version": "1",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [{ "path": "lld-con-3397-esp32s3.bin", "offset": 0 }]
+    }
+  ]
+}

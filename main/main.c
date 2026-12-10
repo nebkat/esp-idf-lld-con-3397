@@ -32,10 +32,18 @@ static int gap_event(struct ble_gap_event *event, void *arg)
 {
     switch (event->type) {
     case BLE_GAP_EVENT_CONNECT:
-        ESP_LOGI(TAG, "connect: status=%d handle=%d", event->connect.status, event->connect.conn_handle);
         if (event->connect.status != 0) {
+            ESP_LOGI(TAG, "connect failed: status=%d", event->connect.status);
             advertise();
             return 0;
+        }
+        {
+            struct ble_gap_conn_desc desc;
+            if (ble_gap_conn_find(event->connect.conn_handle, &desc) == 0) {
+                const uint8_t *a = desc.peer_id_addr.val;
+                ESP_LOGI(TAG, "connect: handle=%d peer=%02x:%02x:%02x:%02x:%02x:%02x",
+                         event->connect.conn_handle, a[5], a[4], a[3], a[2], a[1], a[0]);
+            }
         }
 #if CONFIG_REPRO_REQUEST_CONN_PARAMS
         {

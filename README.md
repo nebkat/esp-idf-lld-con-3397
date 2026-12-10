@@ -32,7 +32,7 @@ Guru Meditation Error: Core  0 panic'ed (Interrupt wdt timeout on CPU0).
 Backtrace: 0x40006fc8:0x3fca3210 0x4001c7d2:0x3fca3230 0x400139ef:0x3fca3250 0x4203589d:0x3fca3280 0x42035e11:0x3fca32a0 0x42035e3d:0x3fca32c0 0x420355a9:0x3fca32e0 0x40012e7d:0x3fca3360 0x42034147:0x3fca3380 0x4000d025:0x3fca33b0 0x4002c4a5:0x3fca33d0 0x420323df:0x3fca33f0 0x40379cbd:0x3fca3410 0x40379e9f:0x3fca3430 0x42045892:0x3fca3460
 ```
 
-A Mac connecting to the same firmware does not trigger it.
+A Mac or an Android phone connecting to the same firmware does not trigger it: neither sends a PHY update while the connection update is pending.
 
 ## What happens
 
